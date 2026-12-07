@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS - CPU Scheduling | Divyanshi Priya</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#FEF3C7}
+.top{text-align:center;padding:30px 16px;background:linear-gradient(135deg,#D97706,#FBBF24);color:#fff;border-radius:0 0 30px 30px}
+.top h1{font-size:28px}
+.top p{margin-top:6px;opacity:0.9;font-size:14px}
+.box{max-width:600px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,.06);text-align:center}
+.card p{color:#64748B;font-size:14px;line-height:1.6}
+.gantt{display:flex;gap:4px;justify-content:center;margin:20px 0;flex-wrap:wrap}
+.gbox{background:#F59E0B;color:#fff;padding:12px 16px;border-radius:10px;font-weight:bold;text-align:center}
+.gbox small{display:block;font-size:11px;opacity:0.9}
+.btn{background:#F59E0B;color:#fff;border:none;padding:13px;border-radius:20px;font-weight:bold;width:100%;cursor:pointer;margin-bottom:10px}
+.btn2{background:#fff;color:#D97706;border:1px solid #FDE68A;padding:13px;border-radius:20px;font-weight:bold;width:100%;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{border:1px solid #E5E7EB;padding:8px}
+th{background:#FFFBEB}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>⚙️ OS - CPU Scheduling</h1>
+<p>Operating System Project | FCFS Algorithm</p>
+</div>
+<div class="box">
+<div class="card">
+<h2>First Come First Serve</h2>
+<p>Jo Process Pehle Aaya, Wo Pehle Chalega - Bilkul Line Jaisa!</p>
+<div class="gantt" id="gantt"></div>
+<table>
+<tr><th>Process</th><th>Burst Time</th><th>Waiting Time</th></tr>
+<tbody id="tbody"></tbody>
+</table>
+<p id="avg" style="margin-top:12px;font-weight:bold;color:#333;"></p>
+<br>
+<button class="btn" onclick="calcOS()">Calculate ▶️</button>
+<button class="btn2" onclick="randomOS()">New Random Processes 🔀</button>
+</div>
+<div class="card">
+<h2>📝 OS Concepts</h2>
+<p style="text-align:left;">
+<b>1. Process:</b> Chal raha hua Program<br>
+<b>2. Burst Time:</b> Process ko kitna Time chahiye<br>
+<b>3. FCFS:</b> Pehle aao, pehle pao<br>
+<b>4. Gantt Chart:</b> Upar jo Color Box hai
+</p>
+</div>
+<p style="text-align:center;color:#94A3B8;font-size:13px;">Made with ❤️ by Divyanshi Priya | CSE - OS Project</p>
+</div>
+<script>
+let procs = [{n:'P1',b:5},{n:'P2',b:3},{n:'P3',b:8},{n:'P4',b:2}];
+function drawOS(){
+  let wt=0, total=0, html='', ghtml='';
+  procs.forEach(p=>{
+    html+=`<tr><td>${p.n}</td><td>${p.b}</td><td>${wt}</td></tr>`;
+    ghtml+=`<div class="gbox">${p.n}<small>${wt} - ${wt+p.b}</small></div>`;
+    total+=wt; wt+=p.b;
+  });
+  document.getElementById('tbody').innerHTML=html;
+  document.getElementById('gantt').innerHTML=ghtml;
+  document.getElementById('avg').innerText='Average Waiting Time: '+(total/procs.length).toFixed(2)+' ms';
+}
+function calcOS(){ drawOS(); alert('Calculated Ho Gaya! ✅ FCFS Done!'); }
+function randomOS(){
+  procs = ['P1','P2','P3','P4'].map(n=>({n, b:Math.floor(Math.random()*8)+2}));
+  drawOS();
+}
+drawOS();
+</script>
+</body>
+</html>
